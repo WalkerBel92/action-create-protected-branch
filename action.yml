@@ -1,0 +1,84 @@
+name: 'Create Protected Branch'
+description: 'Create branches with optional protection, validation, and PR generation'
+author: 'WalkerBel92'
+
+inputs:
+  repository:
+    description: 'Target repository (owner/repo format)'
+    required: true
+    type: string
+  
+  branch_name:
+    description: 'Name of the new branch'
+    required: true
+    type: string
+  
+  base_branch:
+    description: 'Base branch to create from'
+    required: false
+    type: string
+    default: 'main'
+  
+  protection_level:
+    description: 'Branch protection level: basic, strict, development'
+    required: false
+    type: string
+    default: 'basic'
+  
+  validate_convention:
+    description: 'Enforce branch naming conventions'
+    required: false
+    type: boolean
+    default: 'true'
+  
+  create_pr:
+    description: 'Create initial pull request'
+    required: false
+    type: boolean
+    default: 'false'
+  
+  description:
+    description: 'Branch/PR description'
+    required: false
+    type: string
+  
+  labels:
+    description: 'Labels to assign (comma-separated)'
+    required: false
+    type: string
+  
+  notify_user:
+    description: 'GitHub user to mention in PR'
+    required: false
+    type: string
+  
+  auto_unprotect_days:
+    description: 'Auto-remove protection after X days (0 = never)'
+    required: false
+    type: number
+    default: '0'
+
+outputs:
+  branch_url:
+    description: 'URL to the created branch'
+    value: ${{ steps.create.outputs.branch_url }}
+  
+  pr_url:
+    description: 'URL to the created PR (if applicable)'
+    value: ${{ steps.create.outputs.pr_url }}
+  
+  protection_status:
+    description: 'Whether branch protection was applied'
+    value: ${{ steps.create.outputs.protection_status }}
+  
+  message:
+    description: 'Operation result message'
+    value: ${{ steps.create.outputs.message }}
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
+
+branding:
+  icon: 'git-branch'
+  color: 'blue'
